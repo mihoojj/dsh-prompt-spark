@@ -1,0 +1,64 @@
+{
+  "name": "dsh-prompt-spark",
+  "version": "0.1.0",
+  "description": "One-click draft rewriting inside the DeepSeek Harness composer: style presets, selection rewrite, keyboard shortcut and instant undo — no settings page.",
+  "license": "MIT",
+  "author": {
+    "name": "mihoojj",
+    "url": "https://github.com/mihoojj"
+  },
+  "homepage": "https://github.com/mihoojj/dsh-prompt-spark#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mihoojj/dsh-prompt-spark.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mihoojj/dsh-prompt-spark/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "prompt",
+    "prompt-engineering",
+    "rewrite",
+    "polish",
+    "composer"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "docs/*.png"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/host.test.mjs && node test/client.test.mjs",
+    "check": "node --check index.js && node --check client.js",
+    "pack:check": "npm pack --dry-run"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}

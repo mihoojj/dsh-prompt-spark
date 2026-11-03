@@ -1,0 +1,3 @@
+- insert:
+    - id: prompt-spark
+      name: dsh-prompt-spark

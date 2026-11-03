@@ -266,9 +266,9 @@ window.__ModuleLoader__.load({
       }, [])
 
       React.useEffect(() => {
-        if (shortcutsInstalled && isDesktopShell) return undefined
+        if (shortcutsInstalled) return undefined
         const onShortcut = (event) => {
-          if (shortcutsInstalled && isDesktopShell) return undefined
+          if (shortcutsInstalled) return undefined
           if (!(event.ctrlKey || event.metaKey) || !event.shiftKey || event.altKey) return undefined
           if (event.key !== 'o' && event.key !== 'O') return undefined
           if (busyRef.current) return undefined
@@ -519,14 +519,15 @@ window.__ModuleLoader__.load({
       }
     }
 
-    /** Binding attempts: Desktop default first, then a wider fallback. */
+    /**
+     * Binding attempts. The Web binding is three modifiers because official
+     * commands already own Ctrl+Shift+O there; Desktop keeps the requested
+     * Ctrl+Shift+O, which no official command uses.
+     */
     const SHORTCUT_ATTEMPTS = [
-      { desktop: ['primary', 'shift'], web: null },
+      { desktop: ['primary', 'shift'], web: ['primary', 'alt', 'shift'] },
       { desktop: ['primary', 'alt', 'shift'], web: null },
     ]
-
-    /** The Desktop shell dispatches shortcuts itself; a page needs the fallback. */
-    const isDesktopShell = typeof navigator !== 'undefined' && /electron/i.test(navigator.userAgent)
 
     function apply(ctx) {
       ctx.effect(() => ctx.locale.register(NS, 'zh', zh), 'prompt-spark: locale zh')

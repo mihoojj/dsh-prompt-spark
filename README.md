@@ -23,8 +23,10 @@ instant undo. No settings page, no config file — the useful choices are gestur
 - **Selection rewrite** — select part of the draft before clicking and only that
   fragment is rewritten; the surrounding text is sent as context so the result
   keeps its flow.
-- **Keyboard** — `Ctrl+Shift+O` (`Cmd+Shift+O` on macOS) triggers the same
-  rewrite for the active draft.
+- **Keyboard** — `Ctrl+Shift+O` (`Cmd+Shift+O` on macOS) in DSH Desktop, or
+  `Ctrl+Alt+Shift+O` on the Web build; both are remappable in the built-in
+  Keyboard shortcuts panel. (Web reserves Ctrl+Shift+O for the official
+  "open in app" command, so the Web default adds Alt.)
 
 The control hides itself when the draft is empty/whitespace or the composer is
 busy (`adjudicating` / `submitting`), and failures leave the draft untouched

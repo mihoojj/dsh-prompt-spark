@@ -609,7 +609,7 @@ test('apply registers the remappable rewrite command on the shortcuts service', 
   assert.deepEqual(command.modals, [])
   assert.equal(command.label(), 'bound:rewrite')
   assert.deepEqual(command.defaults['desktop:windows'], { code: 'KeyO', modifiers: ['primary', 'shift'] })
-  assert.equal(command.defaults['web:windows'], undefined, 'Web defaults are omitted to avoid clashing with official commands')
+  assert.deepEqual(command.defaults['web:windows'], { code: 'KeyO', modifiers: ['primary', 'alt', 'shift'] }, 'Web avoids the Ctrl+Shift+O that official commands own')
   assert.equal(command.defaults['web:linux'], undefined, 'web:linux rejects this binding at registration')
   assert.deepEqual(command.resolve(), { status: 'blocked' }, 'no mounted button means no action')
 })
@@ -646,7 +646,8 @@ test('a conflicting default retries with a wider Desktop binding, then falls bac
   }
   module.apply(ctx)
   assert.equal(seen.length, 2, 'one rejection then an accepted binding')
-  assert.ok(seen[0]['desktop:windows'].modifiers.join('+') === 'primary+shift')
+  assert.equal(seen[0]['desktop:windows'].modifiers.join('+'), 'primary+shift')
+  assert.ok(seen[0]['web:windows'])
   assert.equal(seen[1]['desktop:windows'].modifiers.join('+'), 'primary+alt+shift')
 })
 
